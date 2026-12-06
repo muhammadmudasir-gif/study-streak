@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StudyStreak — log study minutes, see your year</title>
+<meta name="description" content="A private study log: add a session, watch a 53-week heatmap fill in, track streaks and a weekly goal. Vanilla JavaScript, no account, data stays in your browser." />
+<meta name="theme-color" content="#f7f8fa" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234f46e5'/><rect x='8' y='8' width='7' height='7' rx='2' fill='white'/><rect x='17' y='8' width='7' height='7' rx='2' fill='white' opacity='.55'/><rect x='8' y='17' width='7' height='7' rx='2' fill='white' opacity='.55'/><rect x='17' y='17' width='7' height='7' rx='2' fill='white'/></svg>" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="page">
+
+  <header class="head">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <div>
+        <h1>StudyStreak</h1>
+        <p class="tagline">Log the minutes. Watch the year fill in.</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="btn ghost" id="exportBtn" type="button">Export CSV</button>
+      <label class="btn ghost" for="importInput">Import
+        <input type="file" id="importInput" accept=".csv,text/csv" hidden />
+      </label>
+      <button class="btn quiet" id="clearBtn" type="button">Clear</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Study summary">
+    <div class="stat">
+      <span class="label">Today</span>
+      <strong id="statToday">0m</strong>
+    </div>
+    <div class="stat">
+      <span class="label">This week</span>
+      <strong id="statWeek">0m</strong>
+    </div>
+    <div class="stat">
+      <span class="label">Current streak</span>
+      <strong id="statStreak">0</strong>
+      <span class="sub">days · best <b id="bestStreak">0</b></span>
+    </div>
+    <div class="stat">
+      <span class="label">All time</span>
+      <strong id="statTotal">0m</strong>
+    </div>
+  </section>
+
+  <section class="card goal-card">
+    <div class="goal-row">
+      <label class="label" for="goalInput">Weekly goal</label>
+      <div class="goal-input">
+        <input id="goalInput" type="number" min="1" max="168" step="0.5" inputmode="decimal" />
+        <span>hours</span>
+      </div>
+      <p class="goal-text" id="goalText"></p>
+    </div>
+    <div class="goal-bar"><span id="goalFill"></span></div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">Add a session</h2>
+    <form id="form" class="form" autocomplete="off">
+      <div class="field">
+        <label for="fDate">Date</label>
+        <input id="fDate" type="date" required />
+      </div>
+      <div class="field wide">
+        <label for="fSubject">Subject</label>
+        <input id="fSubject" type="text" list="subjectList" placeholder="e.g. Discrete Maths" maxlength="60" required />
+        <datalist id="subjectList"></datalist>
+      </div>
+      <div class="field">
+        <label for="fMinutes">Minutes</label>
+        <input id="fMinutes" type="number" min="1" max="1440" step="5" placeholder="45" inputmode="numeric" required />
+      </div>
+      <div class="field wide">
+        <label for="fNote">Note <span class="opt">optional</span></label>
+        <input id="fNote" type="text" placeholder="Chapter 4, graph traversal" maxlength="120" />
+      </div>
+      <button class="btn primary" type="submit">Log it</button>
+    </form>
+    <p class="hint">Everything stays in this browser. Nothing is uploaded, there is no account.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">The year so far</h2>
+      <div class="legend" aria-hidden="true">
+        <span>less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>more</span>
+      </div>
+    </div>
+    <div class="heat-wrap" id="heatWrap">
+      <canvas id="heat" role="img" aria-label="Heatmap of study minutes per day over the last 53 weeks"></canvas>
+      <div class="tip" id="tip"></div>
+    </div>
+    <p class="heat-foot" id="heatMonths"></p>
+    <div class="day-panel" id="dayPanel" hidden></div>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <h2 class="card-title">Where the time went</h2>
+      <div id="subjects"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Recent sessions</h2>
+      <ul class="list" id="list"></ul>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p>StudyStreak is one HTML file of vanilla JavaScript logic and one canvas. No frameworks, no backend, no tracking. Import and export are plain CSV, so your log outlives the site.</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script src="studystreak.js"></script>
+</body>
+</html>
